@@ -45,9 +45,9 @@ button{font-family:Lora,serif;cursor:pointer}
 .aberto .selo{transform:scale(0) rotate(90deg);opacity:0}
 .aberto .cartao{transform:translateY(-150px);z-index:5}
 /* foto */
-.foto{position:relative;width:140px;height:140px;flex-shrink:0}
-.foto .anel{position:absolute;inset:0;border-radius:50%;border:2px dashed #C8952E;animation:spin 14s linear infinite}
-.foto img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;border:3px solid #E8478F;object-fit:cover}
+.foto{position:relative;width:156px;height:204px;flex-shrink:0}
+.foto .anel{position:absolute;inset:0;border-radius:20px;border:2px dashed #C8952E}
+.foto img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:14px;border:3px solid #E8478F;object-fit:cover;object-position:center 30%}
 .bola{display:inline-block;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(200,149,46,.45);animation:hop 2.4s ease-in-out infinite}
 .conta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
 .conta div{background:#FFFDF8;border:1.5px solid #E2C690;border-radius:14px;padding:10px 0;display:flex;flex-direction:column;gap:2px}
@@ -114,7 +114,7 @@ nav .ativo .ponto{width:22px;background:#C81F66}
           <span aria-hidden="true" style="width:1px;height:54px;background:#C8952E"></span>
           <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8952E" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span style="font-size:16px">às 11 horas</span>
+            <span style="font-size:16px;line-height:1.2">das 11h<br>às 17h</span>
           </div>
         </div>
         <span aria-hidden="true" style="width:100%;height:1px;background:#E2C690"></span>
@@ -131,13 +131,13 @@ nav .ativo .ponto{width:22px;background:#C81F66}
     <section class="pagina" hidden style="gap:14px">
       <div class="caixa" style="border-width:1px;display:flex;flex-direction:column;align-items:center;gap:12px">
         <h2 class="titulo">Traje</h2>
-        <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#8A5A1E">Roupas que tenham cor</p>
+        <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#8A5A1E">Roupas com cores vibrantes</p>
         <div aria-hidden="true" style="display:flex;gap:9px;padding:4px 0">
           <span class="bola" style="background:#F8C8D4"></span><span class="bola" style="background:#FCD9C0;animation-delay:.25s"></span><span class="bola" style="background:#FBEDB8;animation-delay:.5s"></span><span class="bola" style="background:#CDEBD8;animation-delay:.75s"></span><span class="bola" style="background:#C7E3F4;animation-delay:1s"></span><span class="bola" style="background:#DCD0F2;animation-delay:1.25s"></span>
         </div>
         <span aria-hidden="true" style="width:60px;height:1px;background:#C8952E"></span>
-        <p style="margin:0;font-size:15px;line-height:1.6">Para deixar nossa celebração ainda mais alegre e vibrante, venha com roupas de cor! Escolha sua cor favorita e venha celebrar conosco.</p>
-        <p style="margin:0;font-size:15px;line-height:1.6">Peço apenas que <strong>evitem roupas pretas</strong>. Afinal, queremos um dia cheio de vida, alegria e muitas cores!</p>
+        <p style="margin:0;font-size:15px;line-height:1.6">Para deixar nossa celebração ainda mais alegre e vibrante, venha com roupas de cores vibrantes! Escolha sua cor favorita e venha celebrar conosco.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6">Peço apenas que <strong>evitem roupas pretas e tons escuros</strong>. Afinal, queremos um dia cheio de vida, alegria e muitas cores!</p>
       </div>
       <div class="divisor" aria-hidden="true"><span></span><span class="bate" style="flex:0;background:none;height:auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8952E" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span></span></div>
       <h3 class="titulo">Falta pouco!</h3>
@@ -180,7 +180,7 @@ nav .ativo .ponto{width:22px;background:#C81F66}
         </div>
         <span class="bate"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="#C81F66"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
         <h2 class="titulo" style="color:#C81F66">Oba, <span class="nomeFinal"></span>!</h2>
-        <p style="margin:0;font-size:16px;line-height:1.5"><span id="textoQtd"></span>. Te espero no Sítio Sol e Brisa, dia 17 de janeiro às 11h!</p>
+        <p style="margin:0;font-size:16px;line-height:1.5"><span id="textoQtd"></span>. Te espero no Sítio Sol e Brisa, dia 17 de janeiro, das 11h às 17h!</p>
       </div>
       <div id="respNao" hidden class="pop" style="margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:center">
         <h2 class="titulo">Que pena, <span class="nomeFinal"></span>!</h2>
@@ -289,7 +289,7 @@ function escolher(n){
 function mostrarJaRespondeu(n, resp){
   $('jaNome').textContent = n;
   $('jaTexto').textContent = resp === 'Vou'
-    ? 'Sua presença já está confirmada. Te espero no dia 17 de janeiro às 11h!'
+    ? 'Sua presença já está confirmada. Te espero no dia 17 de janeiro, das 11h às 17h!'
     : 'Você já avisou que não poderá ir. Obrigada pelo carinho!';
   $('formulario').hidden = true; $('jaRespondeu').hidden = false;
 }
