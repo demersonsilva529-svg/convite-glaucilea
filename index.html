@@ -260,7 +260,9 @@ $('campoNome').addEventListener('input', function(){
   var q = norm(this.value), lista = $('lista');
   lista.innerHTML = '';
   if (!listaPronta && q.length >= 4) { lista.innerHTML = '<p style="margin:0;font-size:14px;color:#7A4A2A">Carregando a lista de convidados...</p>'; $('naoAchou').hidden = true; return; }
-  var achados = q.length >= 4 ? CONVIDADOS.filter(function(n){ return norm(n).indexOf(q) > -1; }).slice(0, 6) : [];
+  var todos = q.length >= 4 ? CONVIDADOS.filter(function(n){ return norm(n).indexOf(q) > -1; }) : [];
+  var achados = todos.filter(function(n){ return !RESPONDIDOS[n]; }).slice(0, 6);
+  var jaForam = todos.length > 0 && achados.length === 0;
   achados.forEach(function(n){
     var b = document.createElement('button');
     b.className = 'nome'; b.type = 'button'; b.textContent = n;
@@ -273,6 +275,9 @@ $('campoNome').addEventListener('input', function(){
     b.addEventListener('click', function(){ escolher(n); });
     lista.appendChild(b);
   });
+  $('naoAchou').textContent = jaForam
+    ? 'Esse nome já respondeu ao convite. Se precisar mudar a resposta, entre em contato.'
+    : 'Não encontramos esse nome. Confira como está escrito ou entre em contato.';
   $('naoAchou').hidden = !(q.length >= 4 && achados.length === 0);
 });
 function escolher(n){
