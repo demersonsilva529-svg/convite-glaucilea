@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glaucilea 60 anos</title>
+<meta property="og:title" content="Glaucilea 60 anos">
+<meta property="og:description" content="Você está convidado! Toque para abrir o convite e confirmar sua presença.">
+<meta property="og:image" content="foto.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#FBF0E6;color:#5B2A14;font-family:Lora,Georgia,serif}
+button{font-family:Lora,serif;cursor:pointer}
+.app{display:flex;justify-content:center;height:100vh;height:100dvh;overflow:hidden}
+.col{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden;text-align:center;background:#FBF0E6;display:flex;flex-direction:column}
+.flores{position:absolute;left:0;top:0;bottom:0;width:96px;pointer-events:none;background-image:url(flores.webp);background-repeat:repeat-y;background-size:96px auto;transition:background-position 1s cubic-bezier(.4,0,.2,1)}
+.petalas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pt{position:absolute;top:-40px;width:14px;height:9px;border-radius:70% 0 70% 0;animation:petal linear infinite}
+.palco{position:relative;flex:1;min-height:0;overflow-y:auto;padding:0 16px 0 104px;display:flex;flex-direction:column}
+.pagina{flex:1;min-height:100%;padding:30px 0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.pagina[hidden]{display:none}
+.pagina>*{flex-shrink:0}
+.pagina{justify-content:flex-start!important}.pagina>:first-child{margin-top:auto}.pagina>:last-child{margin-bottom:auto}
+.titulo{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;line-height:1.05}
+.rotulo{margin:0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#8A5A1E}
+.btn{height:52px;padding:0 28px;border-radius:26px;border:none;background:#C81F66;color:#fff;font-size:17px;font-weight:700}
+.btn2{height:44px;padding:0 18px;border-radius:12px;border:1.5px solid #5B2A14;background:transparent;color:#5B2A14;font-weight:600}
+.gold{background:linear-gradient(100deg,#9C6B12 30%,#E9C25A 50%,#9C6B12 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.divisor{display:flex;align-items:center;gap:10px;width:100%}.divisor span{flex:1;height:1px;background:#C8952E}
+.caixa{width:100%;border:1.5px solid #C8952E;border-radius:22px;background:rgba(255,253,248,.94);padding:20px 16px}
+.campo{height:46px;border-radius:12px;border:1.5px solid #D9B77A;padding:0 14px;font-size:16px;font-family:Lora,serif;color:#5B2A14;background:#FFF9F3;width:100%}
+.nome{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #E2C690;background:#FFF9F3;color:#5B2A14;font-size:16px;text-align:left;width:100%}
+.redondo{width:46px;height:46px;border-radius:50%;border:1.5px solid #5B2A14;background:transparent;color:#5B2A14;font-size:22px}
+/* envelope */
+.env{position:relative;width:280px;height:196px;perspective:900px;margin-top:140px}
+.cartao{position:absolute;left:18px;right:18px;top:10px;height:176px;background:#FFFDF8;border:1px solid #E2C690;border-radius:6px;box-shadow:0 6px 18px rgba(91,42,20,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;transition:transform 1s .6s cubic-bezier(.2,.9,.3,1.1),z-index 0s 1s}
+.bolso{position:absolute;inset:0;z-index:2;background:#EBCFB4;border-radius:8px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.aba{position:absolute;left:0;right:0;top:0;height:120px;background:#E3C2A3;clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;transform-origin:50% 0;transition:transform .9s cubic-bezier(.5,0,.2,1),z-index 0s .45s}
+.selo{position:absolute;left:50%;top:88px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:#C81F66;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:32px;color:#FFE7A8;box-shadow:0 4px 10px rgba(91,42,20,.3);z-index:4;transition:transform .5s,opacity .5s}
+.aberto .aba{transform:rotateX(180deg);z-index:0}
+.aberto .selo{transform:scale(0) rotate(90deg);opacity:0}
+.aberto .cartao{transform:translateY(-150px);z-index:5}
+/* foto */
+.foto{position:relative;width:140px;height:140px;flex-shrink:0}
+.foto .anel{position:absolute;inset:0;border-radius:50%;border:2px dashed #C8952E;animation:spin 14s linear infinite}
+.foto img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;border:3px solid #E8478F;object-fit:cover}
+.bola{display:inline-block;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(200,149,46,.45);animation:hop 2.4s ease-in-out infinite}
+.conta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.conta div{background:#FFFDF8;border:1.5px solid #E2C690;border-radius:14px;padding:10px 0;display:flex;flex-direction:column;gap:2px}
+.conta b{font-size:26px;line-height:1;color:#C81F66}.conta small{font-size:11px;text-transform:uppercase;letter-spacing:1px}
+nav{position:relative;flex-shrink:0;padding:4px 0 calc(8px + env(safe-area-inset-bottom)) 96px;display:flex;justify-content:center;align-items:center;gap:2px}
+nav button{width:32px;height:44px;border:none;background:transparent;display:flex;align-items:center;justify-content:center}
+nav .ponto{width:8px;height:8px;border-radius:4px;background:#D9B77A;transition:width .3s}
+nav .ativo .ponto{width:22px;background:#C81F66}
+.bp{position:absolute;left:50%;top:40%;width:12px;height:8px;border-radius:70% 0 70% 0;animation:burst 1.4s ease-out both}
+.entra{animation:enter .8s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .9s cubic-bezier(.2,.9,.3,1.2) both}.bate{display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes petal{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(-60px,110vh) rotate(540deg);opacity:.9}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes enter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(300deg) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:420px){.flores{width:72px;background-size:72px auto}.palco{padding-left:82px;padding-right:12px}nav{padding-left:72px}}
+@media (max-width:375px){.env{transform:scale(.88);transform-origin:center top;margin-bottom:-22px}.titulo{font-size:36px}.conta b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app"><div class="col">
+  <div class="flores" id="flores" aria-hidden="true"></div>
+  <div class="petalas" aria-hidden="true">
+    <span class="pt" style="left:34%;background:#E8478F;animation-duration:9s"></span>
+    <span class="pt" style="left:54%;background:#F28C3A;animation-duration:11s;animation-delay:2.5s"></span>
+    <span class="pt" style="left:72%;background:#F5A3C0;animation-duration:8.5s;animation-delay:5s"></span>
+    <span class="pt" style="left:90%;background:#F6B74E;animation-duration:10s;animation-delay:1.2s"></span>
+  </div>
+
+  <div class="palco" id="palco">
+    <!-- 1. Envelope -->
+    <section class="pagina" style="gap:24px">
+      <p class="rotulo">Um convite especial para você</p>
+      <div class="env" id="env">
+        <div class="cartao">
+          <span style="font-family:'Great Vibes',cursive;font-size:44px;line-height:1">Glaucilea</span>
+          <span class="gold" style="font-family:'Great Vibes',cursive;font-size:50px;line-height:1.1;padding:0 14px 0 8px">60 anos</span>
+        </div>
+        <div class="bolso"></div><div class="aba"></div><div class="selo">G</div>
+      </div>
+      <button class="btn" id="abrir">Abrir convite</button>
+      <button class="btn pop" id="ver" hidden style="animation-delay:1.3s">Ver o convite</button>
+    </section>
+
+    <!-- 2. Convite -->
+    <section class="pagina" hidden style="gap:10px;padding-top:26px">
+      <div class="foto"><div class="anel" aria-hidden="true"></div><img src="foto.jpg" alt="Glaucilea sorrindo"></div>
+      <h1 class="titulo" style="font-size:46px">Glaucilea</h1>
+      <div style="display:flex;align-items:flex-end">
+        <span class="gold" style="font-family:'Great Vibes',cursive;font-size:88px;line-height:1;padding:6px 22px 4px 12px">60</span>
+        <span style="font-style:italic;font-size:22px;font-weight:600;padding-bottom:14px;margin-left:-14px">anos</span>
+      </div>
+      <p style="margin:0;font-size:16px;line-height:1.4;font-style:italic">“Há momentos na vida que merecem ser celebrados de maneira especial, e este é um deles!”</p>
+      <div class="caixa" style="border-width:2px;border-radius:110px 110px 20px 20px;padding:26px 14px 18px;display:flex;flex-direction:column;gap:12px;align-items:center">
+        <div style="display:flex;align-items:center;gap:12px;width:100%">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8952E" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <span style="font-size:16px;font-weight:700;line-height:1.2">17 de<br>janeiro</span>
+          </div>
+          <span aria-hidden="true" style="width:1px;height:54px;background:#C8952E"></span>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8952E" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span style="font-size:16px">às 11 horas</span>
+          </div>
+        </div>
+        <span aria-hidden="true" style="width:100%;height:1px;background:#E2C690"></span>
+        <div><div style="font-size:16px;font-weight:700;letter-spacing:.5px">SÍTIO SOL E BRISA</div><div style="font-size:15px;font-style:italic">Luar da Pampulha</div></div>
+        <a href="https://www.google.com/maps/search/?api=1&query=S%C3%ADtio%20Sol%20e%20Brisa%20Luar%20da%20Pampulha" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:22px;border:1.5px solid #5B2A14;color:#5B2A14;text-decoration:none;font-weight:600;font-size:15px">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C81F66" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Como chegar
+        </a>
+      </div>
+      <button class="btn" data-ir="2" style="margin-top:6px">Continuar</button>
+    </section>
+
+    <!-- 3. Traje + contagem -->
+    <section class="pagina" hidden style="gap:14px">
+      <div class="caixa" style="border-width:1px;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <h2 class="titulo">Traje</h2>
+        <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#8A5A1E">Roupas que tenham cor</p>
+        <div aria-hidden="true" style="display:flex;gap:9px;padding:4px 0">
+          <span class="bola" style="background:#F8C8D4"></span><span class="bola" style="background:#FCD9C0;animation-delay:.25s"></span><span class="bola" style="background:#FBEDB8;animation-delay:.5s"></span><span class="bola" style="background:#CDEBD8;animation-delay:.75s"></span><span class="bola" style="background:#C7E3F4;animation-delay:1s"></span><span class="bola" style="background:#DCD0F2;animation-delay:1.25s"></span>
+        </div>
+        <span aria-hidden="true" style="width:60px;height:1px;background:#C8952E"></span>
+        <p style="margin:0;font-size:15px;line-height:1.6">Para deixar nossa celebração ainda mais alegre e vibrante, venha com roupas de cor! Escolha sua cor favorita e venha celebrar conosco.</p>
+        <p style="margin:0;font-size:15px;line-height:1.6">Peço apenas que <strong>evitem roupas pretas</strong>. Afinal, queremos um dia cheio de vida, alegria e muitas cores!</p>
+      </div>
+      <div class="divisor" aria-hidden="true"><span></span><span class="bate" style="flex:0;background:none;height:auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8952E" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span></span></div>
+      <h3 class="titulo">Falta pouco!</h3>
+      <div class="conta" id="conta">
+        <div><b>--</b><small>dias</small></div><div><b>--</b><small>horas</small></div><div><b>--</b><small>min</small></div><div><b>--</b><small>seg</small></div>
+      </div>
+      <button class="btn" data-ir="3" style="margin-top:8px">Confirmar presença</button>
+    </section>
+
+    <!-- 4. Confirmação -->
+    <section class="pagina" hidden style="position:relative;align-items:stretch">
+      <div id="formulario">
+        <h2 class="titulo">Confirme sua presença</h2>
+        <p style="margin:6px 0 18px;font-size:16px;font-weight:700">Confirme até 7 de janeiro</p>
+        <div class="caixa" style="background:#fff;display:flex;flex-direction:column;gap:14px;text-align:left">
+          <div id="busca" style="display:flex;flex-direction:column;gap:10px">
+            <label for="campoNome" style="font-size:15px;font-weight:700;line-height:1.4;margin-bottom:4px">Digite seu nome para confirmar sua presença</label>
+            <input id="campoNome" class="campo" placeholder="Digite seu nome" autocomplete="off">
+            <div id="lista" style="display:flex;flex-direction:column;gap:8px"></div>
+            <p id="naoAchou" hidden style="margin:0;font-size:14px;line-height:1.45;color:#8A3B12">Não encontramos esse nome. Confira como está escrito ou entre em contato.</p>
+          </div>
+          <div id="escolhido" hidden style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span style="font-size:18px;font-weight:700">Olá, <span id="nomeOla"></span>!</span>
+              <button id="naoSou" style="min-height:44px;padding:0 8px;border:none;background:transparent;color:#A8761A;font-size:14px;text-decoration:underline">Não sou eu</button>
+            </div>
+            <label for="recado" style="font-size:14px;font-weight:700">Recado para a Glaucilea (opcional)</label>
+            <textarea id="recado" maxlength="500" placeholder="Escreva seu carinho aqui..." style="min-height:76px;border-radius:12px;border:1.5px solid #D9B77A;padding:12px 14px;font-size:15px;font-family:Lora,serif;color:#5B2A14;background:#FFF9F3;resize:vertical"></textarea>
+            <div style="display:flex;gap:8px">
+              <button id="sim" style="flex:1.3;height:52px;border-radius:14px;border:none;background:#C81F66;color:#fff;font-size:16px;font-weight:700">Vou sim!</button>
+              <button id="nao" style="flex:1;height:52px;border-radius:14px;border:1.5px solid #5B2A14;background:transparent;color:#5B2A14;font-size:14px;font-weight:600">Não poderei</button>
+            </div>
+            <p id="erro" hidden style="margin:0;font-size:14px;color:#A11D2F"></p>
+          </div>
+        </div>
+      </div>
+      <div id="respSim" hidden class="pop" style="margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:center">
+        <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+          <span class="bp" style="--x:-120px;--y:-170px;background:#E8478F"></span><span class="bp" style="--x:110px;--y:-190px;background:#F28C3A"></span><span class="bp" style="--x:-140px;--y:60px;background:#F6B74E"></span><span class="bp" style="--x:130px;--y:90px;background:#E8478F"></span><span class="bp" style="--x:-30px;--y:-230px;background:#C8952E"></span><span class="bp" style="--x:50px;--y:190px;background:#F5A3C0"></span>
+        </div>
+        <span class="bate"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="#C81F66"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+        <h2 class="titulo" style="color:#C81F66">Oba, <span class="nomeFinal"></span>!</h2>
+        <p style="margin:0;font-size:16px;line-height:1.5"><span id="textoQtd"></span>. Te espero no Sítio Sol e Brisa, dia 17 de janeiro às 11h!</p>
+      </div>
+      <div id="respNao" hidden class="pop" style="margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:center">
+        <h2 class="titulo">Que pena, <span class="nomeFinal"></span>!</h2>
+        <p style="margin:0;font-size:16px">Obrigada por avisar. Vou sentir sua falta!</p>
+      </div>
+      <div id="jaRespondeu" hidden class="pop" style="margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:center">
+        <span class="bate"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg></span>
+        <h2 class="titulo">Olá, <span id="jaNome"></span>!</h2>
+        <p id="jaTexto" style="margin:0;font-size:16px;line-height:1.5"></p>
+        <button class="btn2" id="outroNome" style="margin-top:8px">Confirmar outro nome</button>
+      </div>
+      <p style="margin:16px 0 0;font-family:'Great Vibes',cursive;font-size:28px;color:#8A5A1E">Com carinho, Glaucilea</p>
+    </section>
+  </div>
+
+  <nav aria-label="Páginas do convite" id="nav">
+    <button id="voltar" aria-label="Página anterior" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B2A14" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button data-ir="0" aria-label="Ir para o envelope"><span class="ponto"></span></button>
+    <button data-ir="1" aria-label="Ir para o convite"><span class="ponto"></span></button>
+    <button data-ir="2" aria-label="Ir para o traje"><span class="ponto"></span></button>
+    <button data-ir="3" aria-label="Ir para a confirmação"><span class="ponto"></span></button>
+  </nav>
+</div></div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyvPwPqNtplpDDM38af447IuWeBvZM0VHN1iIbqnayUJ0NQEUOXa8hwVF3aRQPdp4w8/exec';
+var CONVIDADOS = [], RESPONDIDOS = {}, listaPronta = false;
+function carregarLista(){
+  return fetch(API + '?api=1').then(function(r){ return r.json(); }).then(function(d){
+    CONVIDADOS = d.convidados || []; RESPONDIDOS = d.respondidos || {}; listaPronta = true;
+    var c = $('campoNome'); if (c && c.value) c.dispatchEvent(new Event('input'));
+  }).catch(function(){ setTimeout(carregarLista, 3000); });
+}
+carregarLista();
+var paginas = document.querySelectorAll('.pagina');
+var atual = 0, escolhido = null, qtd = 1;
+function $(id){ return document.getElementById(id); }
+
+function ir(n){
+  if (n > 0) abrirEnvelope(true);
+  atual = n;
+  paginas.forEach(function(p, i){
+    p.hidden = i !== n;
+    if (i === n){ p.classList.remove('entra'); void p.offsetWidth; p.classList.add('entra'); }
+  });
+  $('palco').scrollTop = 0;
+  $('flores').style.backgroundPosition = '0 ' + (-n * (window.innerWidth <= 420 ? 480 : 640)) + 'px';
+  $('voltar').hidden = n === 0;
+  document.querySelectorAll('nav [data-ir]').forEach(function(b){ b.classList.toggle('ativo', +b.dataset.ir === n); });
+}
+document.querySelectorAll('[data-ir]').forEach(function(b){ b.addEventListener('click', function(){ ir(+b.dataset.ir); }); });
+$('voltar').addEventListener('click', function(){ ir(Math.max(0, atual - 1)); });
+
+function abrirEnvelope(rapido){
+  if ($('env').classList.contains('aberto')) return;
+  $('env').classList.add('aberto');
+  $('abrir').hidden = true; $('ver').hidden = false;
+}
+$('abrir').addEventListener('click', function(){ abrirEnvelope(); });
+$('ver').addEventListener('click', function(){ ir(1); });
+
+// contagem regressiva
+var festa = new Date('2027-01-17T11:00:00-03:00').getTime();
+function pad(n){ return String(n).padStart(2, '0'); }
+function contar(){
+  var ms = Math.max(0, festa - Date.now()), b = $('conta').querySelectorAll('b');
+  b[0].textContent = Math.floor(ms / 864e5);
+  b[1].textContent = pad(Math.floor(ms / 36e5) % 24);
+  b[2].textContent = pad(Math.floor(ms / 6e4) % 60);
+  b[3].textContent = pad(Math.floor(ms / 1e3) % 60);
+}
+contar(); setInterval(contar, 1000);
+
+// busca de nome
+function norm(t){ return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+$('campoNome').addEventListener('input', function(){
+  var q = norm(this.value), lista = $('lista');
+  lista.innerHTML = '';
+  if (!listaPronta && q.length >= 4) { lista.innerHTML = '<p style="margin:0;font-size:14px;color:#7A4A2A">Carregando a lista de convidados...</p>'; $('naoAchou').hidden = true; return; }
+  var achados = q.length >= 4 ? CONVIDADOS.filter(function(n){ return norm(n).indexOf(q) > -1; }).slice(0, 6) : [];
+  achados.forEach(function(n){
+    var b = document.createElement('button');
+    b.className = 'nome'; b.type = 'button'; b.textContent = n;
+    if (RESPONDIDOS[n]) {
+      var tag = document.createElement('small');
+      tag.textContent = RESPONDIDOS[n] === 'Vou' ? '✓ confirmado' : 'já respondeu';
+      tag.style.cssText = 'margin-left:auto;font-size:12px;color:#2E7D4F;font-weight:700;white-space:nowrap';
+      b.appendChild(tag);
+    }
+    b.addEventListener('click', function(){ escolher(n); });
+    lista.appendChild(b);
+  });
+  $('naoAchou').hidden = !(q.length >= 4 && achados.length === 0);
+});
+function escolher(n){
+  escolhido = n;
+  if (RESPONDIDOS[n]) { mostrarJaRespondeu(n, RESPONDIDOS[n]); return; }
+  $('nomeOla').textContent = n;
+  $('busca').hidden = true; $('escolhido').hidden = false; $('erro').hidden = true;
+}
+function mostrarJaRespondeu(n, resp){
+  $('jaNome').textContent = n;
+  $('jaTexto').textContent = resp === 'Vou'
+    ? 'Sua presença já está confirmada. Te espero no dia 17 de janeiro às 11h!'
+    : 'Você já avisou que não poderá ir. Obrigada pelo carinho!';
+  $('formulario').hidden = true; $('jaRespondeu').hidden = false;
+}
+$('naoSou').addEventListener('click', function(){
+  escolhido = null; $('campoNome').value = ''; $('lista').innerHTML = ''; $('naoAchou').hidden = true;
+  $('busca').hidden = false; $('escolhido').hidden = true;
+});
+
+function enviar(resposta){
+  var bSim = $('sim'), bNao = $('nao');
+  bSim.disabled = bNao.disabled = true;
+  var texto = resposta === 'sim' ? bSim : bNao, antes = texto.textContent;
+  texto.textContent = 'Enviando...';
+  $('erro').hidden = true;
+  function ok(){
+      bSim.disabled = bNao.disabled = false; texto.textContent = antes;
+      RESPONDIDOS[escolhido] = resposta === 'sim' ? 'Vou' : 'Não vou';
+      document.querySelectorAll('.nomeFinal').forEach(function(s){ s.textContent = escolhido; });
+      $('textoQtd').textContent = 'Presença confirmada';
+      $('formulario').hidden = true;
+      $(resposta === 'sim' ? 'respSim' : 'respNao').hidden = false;
+  }
+  function falha(m){
+      bSim.disabled = bNao.disabled = false; texto.textContent = antes;
+      var k = m.indexOf('JA_RESPONDEU:');
+      if (k > -1) { RESPONDIDOS[escolhido] = m.slice(k + 13).trim(); mostrarJaRespondeu(escolhido, RESPONDIDOS[escolhido]); return; }
+      $('erro').textContent = 'Não conseguimos enviar agora. Verifique a internet e tente de novo.';
+      $('erro').hidden = false;
+  }
+  fetch(API, { method: 'POST', body: JSON.stringify({ nome: escolhido, resposta: resposta, pessoas: qtd, recado: $('recado').value }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d.ok) ok(); else falha(String(d.erro || '')); })
+    .catch(function(){ falha(''); });
+}
+$('sim').addEventListener('click', function(){ enviar('sim'); });
+$('nao').addEventListener('click', function(){ enviar('nao'); });
+$('outroNome').addEventListener('click', function(){
+  $('jaRespondeu').hidden = true; $('formulario').hidden = false;
+  $('naoSou').click();
+});
+
+ir(0);
+</script>
+</body>
+</html>
