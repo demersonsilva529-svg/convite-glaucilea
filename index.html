@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glaucilea 60 anos</title>
-<meta property="og:title" content="Glaucilea 60 anos">
+<title>Lea 60 anos</title>
+<meta property="og:title" content="Lea 60 anos">
 <meta property="og:description" content="Você está convidado! Toque para abrir o convite e confirmar sua presença.">
 <meta property="og:image" content="https://demersonsilva529-svg.github.io/convite-glaucilea/foto.jpg?v=3">
 <meta property="og:url" content="https://demersonsilva529-svg.github.io/convite-glaucilea/">
@@ -36,8 +36,11 @@ button{font-family:Lora,serif;cursor:pointer}
 .nome{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #E2C690;background:#FFF9F3;color:#5B2A14;font-size:16px;text-align:left;width:100%}
 .redondo{width:46px;height:46px;border-radius:50%;border:1.5px solid #5B2A14;background:transparent;color:#5B2A14;font-size:22px}
 /* envelope */
-.env{position:relative;width:280px;height:196px;perspective:900px;margin-top:140px}
+.env{position:relative;width:280px;height:196px;perspective:900px;margin-top:178px}
 .cartao{position:absolute;left:18px;right:18px;top:10px;height:176px;background:#FFFDF8;border:1px solid #E2C690;border-radius:6px;box-shadow:0 6px 18px rgba(91,42,20,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;transition:transform 1s .6s cubic-bezier(.2,.9,.3,1.1),z-index 0s 1s}
+.flor{position:absolute;height:auto;opacity:0;transform:scale(.2) rotate(calc(var(--r) - 40deg));pointer-events:none}
+.aberto .flor{animation:florir 1s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes florir{to{opacity:1;transform:scale(1) rotate(var(--r))}}
 .bolso{position:absolute;inset:0;z-index:2;background:#EBCFB4;border-radius:8px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
 .aba{position:absolute;left:0;right:0;top:0;height:120px;background:#E3C2A3;clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;transform-origin:50% 0;transition:transform .9s cubic-bezier(.5,0,.2,1),z-index 0s .45s}
 .selo{position:absolute;left:50%;top:88px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:#C81F66;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:32px;color:#FFE7A8;box-shadow:0 4px 10px rgba(91,42,20,.3);z-index:4;transition:transform .5s,opacity .5s}
@@ -93,10 +96,15 @@ nav .ativo .ponto{width:22px;background:#C81F66}
       <p class="rotulo">Um convite especial para você</p>
       <div class="env" id="env">
         <div class="cartao">
-          <span style="font-family:'Great Vibes',cursive;font-size:44px;line-height:1">Glaucilea</span>
+          <img class="flor" src="flor-lirio.webp" alt="" aria-hidden="true" style="left:-40px;top:-38px;width:96px;--r:-18deg;animation-delay:1.5s">
+          <img class="flor" src="flor-rosa.webp" alt="" aria-hidden="true" style="right:-30px;top:-30px;width:72px;--r:14deg;animation-delay:1.7s">
+          <img class="flor" src="flor-hibisco.webp" alt="" aria-hidden="true" style="left:-30px;bottom:-34px;width:80px;--r:10deg;animation-delay:1.9s">
+          <img class="flor" src="flor-lirio.webp" alt="" aria-hidden="true" style="right:-36px;bottom:-30px;width:84px;--r:160deg;animation-delay:1.6s">
+          <img class="flor" src="flor-rosa.webp" alt="" aria-hidden="true" style="left:50%;top:-40px;margin-left:-22px;width:44px;--r:-6deg;animation-delay:2.05s">
+          <span style="font-family:'Great Vibes',cursive;font-size:58px;line-height:1">Lea</span>
           <span class="gold" style="font-family:'Great Vibes',cursive;font-size:50px;line-height:1.1;padding:0 14px 0 8px">60 anos</span>
         </div>
-        <div class="bolso"></div><div class="aba"></div><div class="selo">G</div>
+        <div class="bolso"></div><div class="aba"></div><div class="selo">L</div>
       </div>
       <button class="btn" id="abrir">Abrir convite</button>
       <button class="btn pop" id="ver" hidden style="animation-delay:1.3s">Ver o convite</button>
@@ -104,8 +112,8 @@ nav .ativo .ponto{width:22px;background:#C81F66}
 
     <!-- 2. Convite -->
     <section class="pagina" hidden style="gap:10px;padding-top:18px">
-      <div class="banner"><div class="moldura"><img src="foto.jpg?v=3" alt="Glaucilea sorrindo"></div></div>
-      <h1 class="titulo" style="font-size:50px;margin-top:4px">Glaucilea</h1>
+      <div class="banner"><div class="moldura"><img src="foto.jpg?v=3" alt="Lea sorrindo"></div></div>
+      <h1 class="titulo" style="font-size:66px;margin-top:4px">Lea</h1>
       <div style="margin:-4px 0 6px;padding-right:40px"><span class="sessenta"><span class="gold">60</span><span class="anos">anos</span></span></div>
       <p style="margin:0;font-size:16px;line-height:1.4;font-style:italic">“Há momentos na vida que merecem ser celebrados de maneira especial, e este é um deles!”</p>
       <button class="btn" data-ir="2" style="margin-top:6px">Continuar</button>
@@ -177,7 +185,7 @@ nav .ativo .ponto{width:22px;background:#C81F66}
               <span style="font-size:18px;font-weight:700">Olá, <span id="nomeOla"></span>!</span>
               <button id="naoSou" style="min-height:44px;padding:0 8px;border:none;background:transparent;color:#A8761A;font-size:14px;text-decoration:underline">Não sou eu</button>
             </div>
-            <label for="recado" style="font-size:14px;font-weight:700">Recado para a Glaucilea (opcional)</label>
+            <label for="recado" style="font-size:14px;font-weight:700">Recado para a Lea (opcional)</label>
             <textarea id="recado" maxlength="500" placeholder="Escreva seu carinho aqui..." style="min-height:76px;border-radius:12px;border:1.5px solid #D9B77A;padding:12px 14px;font-size:15px;font-family:Lora,serif;color:#5B2A14;background:#FFF9F3;resize:vertical"></textarea>
             <div style="display:flex;gap:8px">
               <button id="sim" style="flex:1.3;height:52px;border-radius:14px;border:none;background:#C81F66;color:#fff;font-size:16px;font-weight:700">Vou sim!</button>
@@ -205,7 +213,7 @@ nav .ativo .ponto{width:22px;background:#C81F66}
         <p id="jaTexto" style="margin:0;font-size:16px;line-height:1.5"></p>
         <button class="btn2" id="outroNome" style="margin-top:8px">Confirmar outro nome</button>
       </div>
-      <p style="margin:16px 0 0;font-family:'Great Vibes',cursive;font-size:28px;color:#8A5A1E">Com carinho, Glaucilea</p>
+      <p style="margin:16px 0 0;font-family:'Great Vibes',cursive;font-size:28px;color:#8A5A1E">Com carinho, Lea</p>
     </section>
   </div>
 
