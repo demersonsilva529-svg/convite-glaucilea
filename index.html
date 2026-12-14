@@ -54,14 +54,11 @@ button{font-family:Lora,serif;cursor:pointer}
 .aba .frente{background:linear-gradient(180deg,#EDD5BF,#E3C5A9)}
 .aba .verso{transform:rotateX(180deg);background:radial-gradient(circle,rgba(243,217,160,.5) 1px,transparent 1.6px) 0 0/9px 9px,#9E2A57}
 .selo{position:absolute;left:50%;top:82px;width:56px;height:56px;margin-left:-28px;z-index:4}
-.selo .m{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#CF4A80,#A01A52 55%,#74103A);box-shadow:inset 0 -3px 6px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.18),0 3px 8px rgba(60,10,30,.35);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:30px;color:#F3D9A0;text-shadow:0 1px 0 rgba(0,0,0,.35);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .8s}
-.selo .e{clip-path:polygon(0 0,52% 0,45% 36%,56% 62%,48% 100%,0 100%)}
-.selo .d{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,56% 62%,45% 36%)}
+.selo .m{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#CF4A80,#A01A52 55%,#74103A);box-shadow:inset 0 -3px 6px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.18),0 3px 8px rgba(60,10,30,.35);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:30px;color:#F3D9A0;text-shadow:0 1px 0 rgba(0,0,0,.35);transition:transform .6s ease-out,opacity .6s ease-out}
 .brilho{position:absolute;width:10px;height:10px;background:#D9B25A;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;z-index:6;pointer-events:none}
 .aberto .halo{opacity:1}
 .aberto .aba{transform:rotateX(180deg);z-index:0}
-.aberto .selo .e{transform:translate(-20px,16px) rotate(-30deg);opacity:0}
-.aberto .selo .d{transform:translate(20px,16px) rotate(30deg);opacity:0}
+.aberto .selo .m{transform:translateY(-6px) scale(1.12);opacity:0}
 .aberto .cartao{transform:translateY(-140px);z-index:5}
 .aberto .brilho{animation:brilhar 2.6s ease-in-out infinite}
 @keyframes brilhar{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
@@ -118,7 +115,7 @@ nav .ativo .ponto{width:22px;background:#C81F66}
         <div class="cartao"><span class="cnome">Lea</span><span class="idade">60<i>anos</i></span></div>
         <div class="bolso"></div>
         <div class="aba"><div class="face frente"></div><div class="face verso"></div></div>
-        <div class="selo" aria-hidden="true"><span class="m e">L</span><span class="m d">L</span></div>
+        <div class="selo" aria-hidden="true"><span class="m">L</span></div>
         <span class="brilho" style="left:-4px;top:-150px;animation-delay:2.1s"></span>
         <span class="brilho" style="right:-2px;top:-118px;width:7px;height:7px;animation-delay:2.6s"></span>
         <span class="brilho" style="left:6px;top:14px;width:7px;height:7px;animation-delay:3s"></span>
@@ -132,8 +129,7 @@ nav .ativo .ponto{width:22px;background:#C81F66}
     <section class="pagina" hidden style="gap:10px;padding-top:18px">
       <div class="banner"><div class="moldura"><img src="foto.jpg?v=3" alt="Lea sorrindo"></div></div>
       <h1 class="titulo" style="font-size:66px;margin-top:4px">Lea</h1>
-      <div style="margin:-4px 0 6px;padding-right:40px"><span class="sessenta">60<span class="anos">anos</span></span></div>
-      <p style="margin:0;font-size:16px;line-height:1.4;font-style:italic">“Há momentos na vida que merecem ser celebrados de maneira especial, e este é um deles!”</p>
+      <p style="margin:4px 0 0;font-size:17px;line-height:1.5;font-style:italic">São 60 anos de histórias, aprendizados, conquistas e muitos motivos para sorrir. E quero celebrar essa trajetória ao lado de pessoas especiais!</p>
       <button class="btn" data-ir="2" style="margin-top:6px">Continuar</button>
     </section>
 
