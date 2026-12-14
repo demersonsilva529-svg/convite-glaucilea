@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://demersonsilva529-svg.github.io/convite-glaucilea/foto.jpg">
 <meta property="og:url" content="https://demersonsilva529-svg.github.io/convite-glaucilea/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -48,6 +48,12 @@ button{font-family:Lora,serif;cursor:pointer}
 .foto{position:relative;width:156px;height:204px;flex-shrink:0}
 .foto .anel{position:absolute;inset:0;border-radius:20px;border:2px dashed #C8952E}
 .foto img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:14px;border:3px solid #E8478F;object-fit:cover;object-position:center 30%}
+.banner{position:relative;width:100%;max-width:330px;aspect-ratio:3/4;max-height:42vh;flex-shrink:0;padding:8px;border:1.5px dashed #C8952E;border-radius:24px}
+.banner .moldura{position:relative;width:100%;height:100%;border-radius:17px;overflow:hidden;border:3px solid #E8478F;box-shadow:0 10px 26px rgba(91,42,20,.18)}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;animation:zoom 14s ease-in-out infinite alternate}
+.sessenta{position:relative;display:inline-block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:108px;line-height:.9;letter-spacing:-2px;padding:0 6px}
+.sessenta .anos{position:absolute;left:100%;bottom:2px;margin-left:-4px;font-family:'Great Vibes',cursive;font-size:30px;line-height:1;color:#8A5A1E;letter-spacing:0;white-space:nowrap}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 .bola{display:inline-block;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(200,149,46,.45);animation:hop 2.4s ease-in-out infinite}
 .conta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
 .conta div{background:#FFFDF8;border:1.5px solid #E2C690;border-radius:14px;padding:10px 0;display:flex;flex-direction:column;gap:2px}
@@ -97,14 +103,18 @@ nav .ativo .ponto{width:22px;background:#C81F66}
     </section>
 
     <!-- 2. Convite -->
-    <section class="pagina" hidden style="gap:10px;padding-top:26px">
-      <div class="foto"><div class="anel" aria-hidden="true"></div><img src="foto.jpg" alt="Glaucilea sorrindo"></div>
-      <h1 class="titulo" style="font-size:46px">Glaucilea</h1>
-      <div style="display:flex;align-items:flex-end">
-        <span class="gold" style="font-family:'Great Vibes',cursive;font-size:88px;line-height:1;padding:6px 22px 4px 12px">60</span>
-        <span style="font-style:italic;font-size:22px;font-weight:600;padding-bottom:14px;margin-left:-14px">anos</span>
-      </div>
+    <section class="pagina" hidden style="gap:10px;padding-top:18px">
+      <div class="banner"><div class="moldura"><img src="foto.jpg" alt="Glaucilea sorrindo"></div></div>
+      <h1 class="titulo" style="font-size:50px;margin-top:4px">Glaucilea</h1>
+      <div style="margin:-4px 0 6px;padding-right:40px"><span class="sessenta"><span class="gold">60</span><span class="anos">anos</span></span></div>
       <p style="margin:0;font-size:16px;line-height:1.4;font-style:italic">“Há momentos na vida que merecem ser celebrados de maneira especial, e este é um deles!”</p>
+      <button class="btn" data-ir="2" style="margin-top:6px">Continuar</button>
+    </section>
+
+    <!-- 3. O grande dia -->
+    <section class="pagina" hidden style="gap:18px">
+      <p class="rotulo">Informações da festa</p>
+      <h2 class="titulo">O grande dia</h2>
       <div class="caixa" style="border-width:2px;border-radius:110px 110px 20px 20px;padding:26px 14px 18px;display:flex;flex-direction:column;gap:12px;align-items:center">
         <div style="display:flex;align-items:center;gap:12px;width:100%">
           <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
@@ -124,10 +134,10 @@ nav .ativo .ponto{width:22px;background:#C81F66}
           Como chegar
         </a>
       </div>
-      <button class="btn" data-ir="2" style="margin-top:6px">Continuar</button>
+      <button class="btn" data-ir="3" style="margin-top:6px">Continuar</button>
     </section>
 
-    <!-- 3. Traje + contagem -->
+    <!-- 4. Traje + contagem -->
     <section class="pagina" hidden style="gap:14px">
       <div class="caixa" style="border-width:1px;display:flex;flex-direction:column;align-items:center;gap:12px">
         <h2 class="titulo">Traje</h2>
@@ -144,10 +154,10 @@ nav .ativo .ponto{width:22px;background:#C81F66}
       <div class="conta" id="conta">
         <div><b>--</b><small>dias</small></div><div><b>--</b><small>horas</small></div><div><b>--</b><small>min</small></div><div><b>--</b><small>seg</small></div>
       </div>
-      <button class="btn" data-ir="3" style="margin-top:8px">Confirmar presença</button>
+      <button class="btn" data-ir="4" style="margin-top:8px">Confirmar presença</button>
     </section>
 
-    <!-- 4. Confirmação -->
+    <!-- 5. Confirmação -->
     <section class="pagina" hidden style="position:relative;align-items:stretch">
       <div id="formulario">
         <h2 class="titulo">Confirme sua presença</h2>
@@ -200,8 +210,9 @@ nav .ativo .ponto{width:22px;background:#C81F66}
     <button id="voltar" aria-label="Página anterior" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B2A14" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button data-ir="0" aria-label="Ir para o envelope"><span class="ponto"></span></button>
     <button data-ir="1" aria-label="Ir para o convite"><span class="ponto"></span></button>
-    <button data-ir="2" aria-label="Ir para o traje"><span class="ponto"></span></button>
-    <button data-ir="3" aria-label="Ir para a confirmação"><span class="ponto"></span></button>
+    <button data-ir="2" aria-label="Ir para as informações da festa"><span class="ponto"></span></button>
+    <button data-ir="3" aria-label="Ir para o traje"><span class="ponto"></span></button>
+    <button data-ir="4" aria-label="Ir para a confirmação"><span class="ponto"></span></button>
   </nav>
 </div></div>
 
